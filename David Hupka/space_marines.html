@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lidské frakce | Warhammer 40,000 | Ferkomotors Co.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #ff1e1e;
+      --red-glow: #ff3b3b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url('space_marines_bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255,30,30,0.35), transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(255,0,0,0.3), transparent 70%);
+      mix-blend-mode: screen;
+      animation: neonPulse 10s ease-in-out infinite alternate;
+      z-index: 0;
+      filter: blur(20px);
+    }
+
+    @keyframes neonPulse {
+      0% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+      100% { opacity: 0.35; }
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      background: rgba(0,0,0,0.8);
+      color: var(--red);
+      border: 2px solid var(--red);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(255,0,0,0.4);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .back-btn:hover {
+      background: var(--red);
+      color: #000;
+      box-shadow: 0 0 20px var(--red-glow);
+      transform: scale(1.05);
+    }
+
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 180px auto 100px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 42px;
+      color: var(--red);
+      text-shadow: 0 0 20px var(--red-glow);
+      margin-bottom: 50px;
+      text-transform: uppercase;
+    }
+
+    .factions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .faction {
+      position: relative;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.6);
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 20px rgba(255,0,0,0.25);
+      transition: all 0.4s ease;
+    }
+
+    .faction:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255,0,0,0.6);
+    }
+
+    .faction::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      transition: background 0.3s ease;
+    }
+
+    .faction:hover::before {
+      background: rgba(0,0,0,0.3);
+    }
+
+    .faction-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .faction h3 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 22px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,0,0,0.6);
+      margin-bottom: 8px;
+    }
+
+    .faction p {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 32px; }
+      .faction { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="warhammer.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Zpět</a>
+
+  <main>
+    <h1>Lidské frakce – Imperium of Man</h1>
+
+    <div class="factions">
+
+      <div class="faction" style="background-image: url('adeptus_astartes.jpg');">
+        <div class="faction-content">
+          <h3>Adeptus Astartes (Space Marines)</h3>
+          <p>Geneticky vylepšení supersoldáti, elita lidstva. Každá kapitula má svůj styl a kulturu.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('ultramarines.jpg');">
+        <div class="faction-content">
+          <h3>Ultramarines</h3>
+          <p>Kapitula vedená Roboute Guillimanem, vzor disciplíny, strategie a víry v Císaře.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('blood_angels.jpg');">
+        <div class="faction-content">
+          <h3>Blood Angels</h3>
+          <p>Urození válečníci sužovaní genetickou kletbou – Rage a Thirst po krvi.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('dark_angels.jpg');">
+        <div class="faction-content">
+          <h3>Dark Angels</h3>
+          <p>Tajemná kapitula posedlá vykoupením svých dávných hříchů a zrad.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('space_wolves.jpg');">
+        <div class="faction-content">
+          <h3>Space Wolves</h3>
+          <p>Divocí synové Fenrisu, válečníci vedení instinktem a ctí.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('imperial_fists.jpg');">
+        <div class="faction-content">
+          <h3>Imperial Fists</h3>
+          <p>Mistři obrany a pevností, oddaní službě Císaři a nezlomné vůli.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('white_scars.jpg');">
+        <div class="faction-content">
+          <h3>White Scars</h3>
+          <p>Rychlí jako vítr, inspirovaní kočovnou kulturou a bleskovým bojem.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('deathwatch.jpg');">
+        <div class="faction-content">
+          <h3>Deathwatch</h3>
+          <p>Elitní oddíl bojující proti mimozemským hrozbám, složený z vybraných mariňáků různých kapitul.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('grey_knights.jpg');">
+        <div class="faction-content">
+          <h3>Grey Knights</h3>
+          <p>Tajnůstkářská kapitula zaměřená na lov démonů, každý z nich je psychik a čistý duší.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('adeptus_custodes.jpg');">
+        <div class="faction-content">
+          <h3>Adeptus Custodes</h3>
+          <p>Osobní stráž Císaře, geneticky dokonalí válečníci stojící nad všemi ostatními.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('astra_militarum.jpg');">
+        <div class="faction-content">
+          <h3>Astra Militarum (Imperiální garda)</h3>
+          <p>Biliony obyčejných vojáků bojujících pro Císaře. Čistá odvaha a oběť.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('adeptus_mechanicus.jpg');">
+        <div class="faction-content">
+          <h3>Adeptus Mechanicus</h3>
+          <p>Kult technologie z Marsu, uctívající Omnissiaha a spojující víru s vědou.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('adepta_sororitas.jpg');">
+        <div class="faction-content">
+          <h3>Adepta Sororitas (Sisters of Battle)</h3>
+          <p>Fanatické válečné jeptišky, které čistí galaxii ohněm a vírou.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('inquisition.jpg');">
+        <div class="faction-content">
+          <h3>Inquisition</h3>
+          <p>Lovci kacířů a zrádců, držící moc nad životem i smrtí ve jménu Císaře.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

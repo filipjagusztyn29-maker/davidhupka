@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xenos | Warhammer 40,000 | Ferkomotors Co.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #ff1e1e;
+      --red-glow: #ff3b3b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url('xenos_bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255,30,30,0.35), transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(255,0,0,0.3), transparent 70%);
+      mix-blend-mode: screen;
+      animation: neonPulse 10s ease-in-out infinite alternate;
+      z-index: 0;
+      filter: blur(20px);
+    }
+
+    @keyframes neonPulse {
+      0% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+      100% { opacity: 0.35; }
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      background: rgba(0,0,0,0.8);
+      color: var(--red);
+      border: 2px solid var(--red);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(255,0,0,0.4);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .back-btn:hover {
+      background: var(--red);
+      color: #000;
+      box-shadow: 0 0 20px var(--red-glow);
+      transform: scale(1.05);
+    }
+
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 180px auto 100px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 42px;
+      color: var(--red);
+      text-shadow: 0 0 20px var(--red-glow);
+      margin-bottom: 50px;
+      text-transform: uppercase;
+    }
+
+    .factions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .faction {
+      position: relative;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.6);
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 20px rgba(255,0,0,0.25);
+      transition: all 0.4s ease;
+    }
+
+    .faction:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255,0,0,0.6);
+    }
+
+    .faction::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      transition: background 0.3s ease;
+    }
+
+    .faction:hover::before {
+      background: rgba(0,0,0,0.3);
+    }
+
+    .faction-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .faction h3 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 22px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,0,0,0.6);
+      margin-bottom: 8px;
+    }
+
+    .faction p {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 32px; }
+      .faction { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="warhammer.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Zpět</a>
+
+  <main>
+    <h1>Xenos – Mimozemské rasy</h1>
+
+    <div class="factions">
+
+      <div class="faction" style="background-image: url('orks.jpg');">
+        <div class="faction-content">
+          <h3>Orks</h3>
+          <p>Divocí, zelení a šílení válečníci, kteří žijí pro boj, hluk a destrukci.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('aeldari.jpg');">
+        <div class="faction-content">
+          <h3>Aeldari (Craftworlds)</h3>
+          <p>Starověká rasa psychiků, přežívající na obřích vesmírných plavidlech.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('drukhari.jpg');">
+        <div class="faction-content">
+          <h3>Drukhari (Dark Eldar)</h3>
+          <p>Sadistická civilizace z Commorraghu, žijící z bolesti a utrpení jiných.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('harlequins.jpg');">
+        <div class="faction-content">
+          <h3>Harlequins</h3>
+          <p>Bojující umělci sloužící bohu smíchu, propojující všechny Aeldari frakce.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('necrons.jpg');">
+        <div class="faction-content">
+          <h3>Necrons</h3>
+          <p>Prastaré stroje oživené duší, toužící znovu ovládnout galaxii.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('tyranids.jpg');">
+        <div class="faction-content">
+          <h3>Tyranids</h3>
+          <p>Kolektivní vědomí mimozemských predátorů, pohlcujících veškerý život.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('genestealer_cults.jpg');">
+        <div class="faction-content">
+          <h3>Genestealer Cults</h3>
+          <p>Tajné sekty uvnitř Impéria, které se klaní Tyranidům a korumpují planety zevnitř.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('tau_empire.jpg');">
+        <div class="faction-content">
+          <h3>T’au Empire</h3>
+          <p>Technologicky vyspělá civilizace věřící v „Greater Good“ – společné dobro.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('votann.jpg');">
+        <div class="faction-content">
+          <h3>Leagues of Votann</h3>
+          <p>Starodávní potomci lidí, těžební a váleční klany s pokročilou technologií.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('kroot.jpg');">
+        <div class="faction-content">
+          <h3>Kroot</h3>
+          <p>Lovci a žoldáci s adaptivní biologií, často spojenci T’au.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('enslavers.jpg');">
+        <div class="faction-content">
+          <h3>Enslavers</h3>
+          <p>Bytosti z Warpu, ovládající mysl živých a zotročující celé civilizace.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('rakgol.jpg');">
+        <div class="faction-content">
+          <h3>Rak’Gol</h3>
+          <p>Barbarští kybernetičtí mutanti, kteří útočí na vše živé.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('slautch.jpg');">
+        <div class="faction-content">
+          <h3>Slaugth</h3>
+          <p>Parazitické bytosti živící se mozky mrtvých, pronikající do Impéria v přestrojení.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('qorl.jpg');">
+        <div class="faction-content">
+          <h3>Q’Orl</h3>
+          <p>Hmyzí civilizace se složitou strukturou, vyhýbající se ostatním rasám.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('zoats.jpg');">
+        <div class="faction-content">
+          <h3>Zoats</h3>
+          <p>Záhadní mimozemšťané kdysi spojeni s Tyranidy, nyní hledající vlastní cestu.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

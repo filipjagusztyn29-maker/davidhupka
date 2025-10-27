@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaos | Warhammer 40,000 | Ferkomotors Co.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #ff1e1e;
+      --red-glow: #ff3b3b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url('chaos_bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255,30,30,0.35), transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(255,0,0,0.3), transparent 70%);
+      mix-blend-mode: screen;
+      animation: neonPulse 10s ease-in-out infinite alternate;
+      z-index: 0;
+      filter: blur(20px);
+    }
+
+    @keyframes neonPulse {
+      0% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+      100% { opacity: 0.35; }
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 30px;
+      left: 30px;
+      background: rgba(0,0,0,0.8);
+      color: var(--red);
+      border: 2px solid var(--red);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 0 10px rgba(255,0,0,0.4);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .back-btn:hover {
+      background: var(--red);
+      color: #000;
+      box-shadow: 0 0 20px var(--red-glow);
+      transform: scale(1.05);
+    }
+
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 180px auto 100px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 42px;
+      color: var(--red);
+      text-shadow: 0 0 20px var(--red-glow);
+      margin-bottom: 50px;
+      text-transform: uppercase;
+    }
+
+    .factions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .faction {
+      position: relative;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.6);
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 20px rgba(255,0,0,0.25);
+      transition: all 0.4s ease;
+    }
+
+    .faction:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255,0,0,0.6);
+    }
+
+    .faction::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      transition: background 0.3s ease;
+    }
+
+    .faction:hover::before {
+      background: rgba(0,0,0,0.3);
+    }
+
+    .faction-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .faction h3 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 22px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,0,0,0.6);
+      margin-bottom: 8px;
+    }
+
+    .faction p {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 32px; }
+      .faction { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="warhammer.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Zpět</a>
+
+  <main>
+    <h1>Chaos – Síly Warpu</h1>
+
+    <div class="factions">
+
+      <div class="faction" style="background-image: url('chaos_space_marines.jpg');">
+        <div class="faction-content">
+          <h3>Chaos Space Marines</h3>
+          <p>Padlí mariňáci, kteří zradili Císaře. Slouží temným bohům a šíří zkázu po celé galaxii.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('black_legion.jpg');">
+        <div class="faction-content">
+          <h3>Black Legion</h3>
+          <p>Vůdčí legie Abaddona Nespoutaného, sjednocující síly Chaosu proti Impériu.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('world_eaters.jpg');">
+        <div class="faction-content">
+          <h3>World Eaters</h3>
+          <p>Krvaví berserkeři uctívající Khornova boha války. Známí svou nezkrotnou zuřivostí.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('death_guard.jpg');">
+        <div class="faction-content">
+          <h3>Death Guard</h3>
+          <p>Shnilí válečníci Nurgla, rozsévající nemoci a smrt s úsměvem v tváři.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('thousand_sons.jpg');">
+        <div class="faction-content">
+          <h3>Thousand Sons</h3>
+          <p>Kult psychiků a čarodějů vedený Magnusem Rudým, zasvěcený Tzeentchovi.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('emperors_children.jpg');">
+        <div class="faction-content">
+          <h3>Emperor’s Children</h3>
+          <p>Padlí uctívači Slaanesh, posedlí dokonalostí, zvukem a rozkoší.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('night_lords.jpg');">
+        <div class="faction-content">
+          <h3>Night Lords</h3>
+          <p>Mistři strachu a teroru, používající brutalitu jako nástroj k ovládání svých obětí.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('iron_warriors.jpg');">
+        <div class="faction-content">
+          <h3>Iron Warriors</h3>
+          <p>Obléhací experti a mistři válečných strojů, nenávidějící slabost a idealismus.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('word_bearers.jpg');">
+        <div class="faction-content">
+          <h3>Word Bearers</h3>
+          <p>Fanatičtí kazatelé Chaosu, šířící jeho víru po celé galaxii.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('chaos_daemons.jpg');">
+        <div class="faction-content">
+          <h3>Chaos Daemons</h3>
+          <p>Bytosti z Warpu, projevy čtyř bohů Chaosu – Khorne, Nurgle, Tzeentch a Slaanesh.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('dark_mechanicum.jpg');">
+        <div class="faction-content">
+          <h3>Dark Mechanicum</h3>
+          <p>Zkažené stroje a techno-kultisté, kteří se spojili s démony a odmítli Omnissiaha.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('chaos_cults.jpg');">
+        <div class="faction-content">
+          <h3>Chaos Cults</h3>
+          <p>Kulty smrtelníků, kteří tajně uctívají Chaos a přinášejí zkázu z nitra Impéria.</p>
+        </div>
+      </div>
+
+      <div class="faction" style="background-image: url('traitor_guard.jpg');">
+        <div class="faction-content">
+          <h3>Traitor Guard</h3>
+          <p>Bývalí vojáci Astra Militarum, kteří zradili Císaře a nyní slouží pánům Warpu.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

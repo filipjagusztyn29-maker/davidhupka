@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filmové postavy | Ferkomotors Co.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #ff1e1e;
+      --red-glow: #ff3b3b;
+      --black: #0B0B0B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url('obrazek1.png') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ✨ Neonové pozadí */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255,30,30,0.35), transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(255,0,0,0.3), transparent 70%),
+                  radial-gradient(circle at 50% 90%, rgba(255,60,0,0.25), transparent 80%);
+      mix-blend-mode: screen;
+      animation: neonPulse 10s ease-in-out infinite alternate;
+      z-index: 0;
+      filter: blur(20px);
+    }
+
+    @keyframes neonPulse {
+      0% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+      100% { opacity: 0.35; transform: scale(1); }
+    }
+
+    /* ===== NAVIGACE ===== */
+    header {
+      position: fixed;
+      top: 40px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      background: rgba(20, 20, 20, 0.6);
+      padding: 14px 32px;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 25px rgba(255, 30, 30, 0.25);
+      border: 1px solid rgba(255, 30, 30, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    nav a {
+      font-family: 'Russo One', sans-serif;
+      text-transform: uppercase;
+      font-size: 18px;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      transition: all .3s ease;
+      letter-spacing: 1px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--red);
+      text-shadow: 0 0 8px var(--red-glow);
+      transform: scale(1.05);
+    }
+
+    nav a.active {
+      color: var(--red);
+      text-shadow: 0 0 10px var(--red-glow), 0 0 20px var(--red-glow);
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--red-glow));
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--red-glow);
+    }
+
+    /* ===== OBSAH ===== */
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: 1100px;
+      margin: 200px auto 100px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 42px;
+      color: var(--red);
+      background: rgba(0,0,0,0.7);
+      display: inline-block;
+      padding: 14px 40px;
+      border-radius: 12px;
+      border: 2px solid var(--red);
+      box-shadow: 0 0 15px rgba(255,0,0,0.4);
+      margin-bottom: 60px;
+      text-transform: uppercase;
+    }
+
+    .universes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .universe {
+      background: rgba(0,0,0,0.7);
+      border-radius: 14px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255,0,0,0.2);
+      border: 1px solid rgba(255,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .universe:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 30px rgba(255,0,0,0.6);
+    }
+
+    .universe i {
+      font-size: 50px;
+      color: var(--red);
+      text-shadow: 0 0 12px var(--red-glow);
+      margin-bottom: 15px;
+    }
+
+    .universe h3 {
+      font-family: 'Russo One', sans-serif;
+      color: #fff;
+      font-size: 22px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .universe p {
+      font-size: 15px;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    /* ===== HAMBURGER MENU ===== */
+    .menu-toggle {
+      display: none;
+    }
+
+    .menu-btn {
+      display: none;
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      font-size: 28px;
+      color: var(--red);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .menu-btn:hover {
+      background: var(--red);
+      color: var(--black);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn { display: block; }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
+        background: rgba(10,10,10,0.95);
+        border-radius: 10px;
+        position: absolute;
+        top: 80px;
+        right: 20px;
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 0.4s ease;
+      }
+
+      .menu-toggle:checked ~ header nav {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      nav a {
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+
+      h1 {
+        font-size: 32px;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HAMBURGER MENU -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="menu-btn"><i class="fa-solid fa-bars"></i></label>
+
+  <!-- NAVIGACE -->
+  <header>
+    <nav>
+      <a href="index.html">Úvod</a>
+      <a href="sluzby.html">Služby</a>
+      <a href="warhammer.html">Warhammer</a>
+      <a href="film.html" class="active">Filmové postavy</a>
+      <a href="hry.html">Herní postavy</a>
+    </nav>
+  </header>
+
+  <!-- OBSAH -->
+  <main>
+    <h1>Filmové postavy</h1>
+
+    <div class="universes">
+      <div class="universe">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>Marvel</h3>
+        <p>Svět superhrdinů jako Iron Man, Thor nebo Spider-Man, sjednocený v Marvel Cinematic Universe.</p>
+      </div>
+
+      <div class="universe">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>DC</h3>
+        <p>Temný a epický svět hrdinů jako Batman, Superman či Wonder Woman.</p>
+      </div>
+
+      <div class="universe">
+        <i class="fa-solid fa-jedi"></i>
+        <h3>Star Wars</h3>
+        <p>Galaxie plná Jediů, Sithů, droidů a nekonečného boje mezi Světlem a Temnotou.</p>
+      </div>
+
+      <div class="universe">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <h3>Harry Potter</h3>
+        <p>Magický svět Bradavic, čarodějů, kouzel a legendárních soubojů dobra a zla.</p>
+      </div>
+
+      <div class="universe">
+        <i class="fa-solid fa-ring"></i>
+        <h3>Pán prstenů</h3>
+        <p>Epický příběh Středozemě o odvaze, přátelství a boji proti Temnému pánovi.</p>
+      </div>
+
+      <div class="universe">
+        <i class="fa-solid fa-code"></i>
+        <h3>Matrix</h3>
+        <p>Futuristický svět simulované reality, kde se hranice mezi člověkem a strojem stírá.</p>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
